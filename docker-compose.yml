@@ -1,0 +1,38 @@
+# Runs the whole app with no AWS account: Express plus Postgres, nothing else.
+# db/init/00-auth-shim.sql creates the `auth` schema, auth.uid() and the
+# anon/authenticated roles, then 01-apply-migrations.sh applies the project's real
+# migrations/*.sql — the same files `aws amplifygen3 deploy` applies in the cloud.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: camera_store
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_local_password
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./migrations:/migrations:ro
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d camera_store"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      # Express connects as `app`, a role that owns no tables, so every query is
+      # subject to the row level security policies in migrations/.
+      DATABASE_URL: postgres://app:app_local_password@db:5432/camera_store
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

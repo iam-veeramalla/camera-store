@@ -1,0 +1,26 @@
+{
+  "name": "camera-store",
+  "version": "1.0.0",
+  "description": "Full-stack camera store on AWS Amplify Gen 3: Express + managed Postgres, sign-in and row level security",
+  "main": "server.js",
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
+    "express": "^4.19.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@aws-amplifygen3/adapter-nodejs": "^1.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensStore — Camera Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/">📷 Lens<span>Store</span></a>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search cameras…" />
+      </div>
+      <div id="account" class="account"><span class="who">Checking sign-in…</span></div>
+      <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+        🛒 <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Capture every moment.</h1>
+      <p>Pro mirrorless, DSLRs, compacts and action cams — shipped free, loved forever.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="auth-forms" class="auth-forms hidden">
+      <form id="sign-in-form" class="auth-card">
+        <h3>Sign in</h3>
+        <input id="si-email" type="email" placeholder="Email address" autocomplete="email" required />
+        <input id="si-password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+      <form id="sign-up-form" class="auth-card">
+        <h3>Create an account</h3>
+        <input id="su-name" type="text" placeholder="Your name" autocomplete="name" required />
+        <input id="su-email" type="email" placeholder="Email address" autocomplete="email" required />
+        <input id="su-password" type="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required />
+        <button type="submit" class="btn btn-primary btn-block">Sign up</button>
+      </form>
+    </section>
+
+    <div id="filters" class="filters"></div>
+    <div id="grid" class="grid"></div>
+
+    <section id="orders-panel" class="orders-panel hidden">
+      <h2>Your orders</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="close-drawer" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-row"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <p id="checkout-gate" class="notice hidden">Sign in to place an order.</p>
+      <form id="checkout-form" class="hidden">
+        <input id="co-name" type="text" placeholder="Name for the order" required />
+        <button type="submit" class="btn btn-primary btn-block">Place order</button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">© 2026 LensStore · Express on AWS Amplify Gen 3 · Postgres with row level security</div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

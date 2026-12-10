@@ -1,0 +1,13 @@
+{
+  "name": "camera-store",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server.js",
+    "output_directory": ".amplify"
+  },
+  "backend": {}
+}
